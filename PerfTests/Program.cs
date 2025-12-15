@@ -1,7 +1,7 @@
 // Copyright and trademark notices at the end of this file.
 
-using ShaperHacks.CoreLibs.NumericExtensions.PerfTests;
-using ShaperHacks.CoreLibs.PerfTests;
+using SharperHacks.CoreLibs.NumericExtensions.PerfTests;
+using SharperHacks.CoreLibs.PerfTests;
 
 using System.Diagnostics;
 

@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
-namespace ShaperHacks.CoreLibs.NumericExtensions.PerfTests;
+namespace SharperHacks.CoreLibs.NumericExtensions.PerfTests;
 
 internal static class UInt128ExtensionsWithGenericCalls
 {

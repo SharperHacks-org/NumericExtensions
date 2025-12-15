@@ -2,7 +2,7 @@
 
 using System.Globalization;
 
-namespace ShaperHacks.CoreLibs.PerfTests;
+namespace SharperHacks.CoreLibs.PerfTests;
 
 internal static class UInt128ExtensionsNonGenericCalls
 {

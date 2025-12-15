@@ -2,7 +2,7 @@
 
 using System.Runtime.CompilerServices;
 
-namespace ShaperHacks.CoreLibs.NumericExtensions;
+namespace SharperHacks.CoreLibs.NumericExtensions;
 
 public static class ByteExtensions
 {

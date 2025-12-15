@@ -3,7 +3,7 @@
 using System.Globalization;
 using System.Numerics;
 
-namespace ShaperHacks.CoreLibs.NumericExtensions;
+namespace SharperHacks.CoreLibs.NumericExtensions;
 
 internal static class ToString<T> where T : INumber<T>
 {

@@ -3,7 +3,7 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
-namespace ShaperHacks.CoreLibs.NumericExtensions;
+namespace SharperHacks.CoreLibs.NumericExtensions;
 
 public static class UInt64Extensions
 {

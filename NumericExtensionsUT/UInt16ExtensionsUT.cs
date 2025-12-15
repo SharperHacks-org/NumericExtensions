@@ -1,6 +1,6 @@
 // Copyright and trademark notices at the end of this file.
 
-using ShaperHacks.CoreLibs.NumericExtensions;
+using SharperHacks.CoreLibs.NumericExtensions;
 
 namespace NumericExtensionsUT;
 
