@@ -3,7 +3,7 @@
     <Authors>SharperHacks LLC (WA), Joseph W Donahue</Authors>
     <Copyright>$(Authors)</Copyright>
     <Company>Sharper Hacks LLC (US-WA)</Company>
-    <CompanyNamespace>ShaperHacks</CompanyNamespace>
+    <CompanyNamespace>SharperHacks</CompanyNamespace>
     <CollectionName>CoreLibs</CollectionName>
   </PropertyGroup>
 
