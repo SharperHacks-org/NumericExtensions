@@ -17,6 +17,41 @@ Nuget: https://www.nuget.org/packages/SharperHacks.CoreLibs.NumericExtensions
 
 ### Classes
 
-#### BitOperationExtensions
-A collection of bit operation extensions for numeric types.
+#### ByteExtensions
+Adds RotateRight, RotateLeft, ToBinaryString and ToHexString.
+
+#### SByteExtensions
+Adds ToBinaryString and ToHexString.
+
+#### UInt16Extensions
+Adds RotateRight, RotateLeft, ToBinaryString and ToHexString.
+
+#### Int16Extnesions
+Adds ToBinaryString and ToHexString.
+
+#### UInt32Extensions
+Adds RotateRight, RotateLeft, ToBinaryString and ToHexString.
+
+#### Int32Extensions
+Adds ToBinaryString and ToHexString.
+
+#### UInt64Extensions
+Adds RotateRight, RotateLeft, ToBinaryString and ToHexString.
+
+#### Int64Extensions
+Adds ToBinaryString and ToHexString.
+
+#### UInt128Extensions
+Adds RotateRight, RotateLeft, ToBinaryString and ToHexString.
+
+#### Int128Extensions
+Adds ToBinaryString and ToHexString.
+
+#### UIntPtrExtensions
+Adds RotateRight, RotateLeft, ToBinaryString and ToHexString.
+
+#### IntPtrExtensions
+Adds ToBinaryString and ToHexString.
+
+
 

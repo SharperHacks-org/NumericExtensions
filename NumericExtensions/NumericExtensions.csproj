@@ -35,7 +35,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <IncludeSymbols>True</IncludeSymbols>
     <PackageIcon>SHLLC-Logo.128.100.jpg</PackageIcon>
-    <PackageProjectUrl>https://github.com/SharperHacks-org/Math</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/SharperHacks-org/$(MSBuildProjectName)</PackageProjectUrl>
     <PackageTags>bit manipulation</PackageTags>
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://ghihub.com/SharperHacks-org/Math</RepositoryUrl>
