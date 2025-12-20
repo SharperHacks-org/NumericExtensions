@@ -11,6 +11,18 @@ public class UInt32ExtensionsUT
     static readonly string ui1Str = ui1.ToBinaryString();
 
     [TestMethod]
+    public void MinBits()
+    {
+        UInt32 min = byte.MinValue;
+        UInt32 max = byte.MaxValue;
+        UInt32 middle = 127;
+
+        Assert.AreEqual(1, min.MinBits());
+        Assert.AreEqual(8, max.MinBits());
+        Assert.AreEqual(7, middle.MinBits());
+    }
+
+    [TestMethod]
     public void RotateLeft()
     {
         var ui1Rot32 = ui1.RotateLeft(32);

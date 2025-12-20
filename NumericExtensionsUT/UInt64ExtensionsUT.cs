@@ -11,6 +11,18 @@ public class UInt64ExtensionsUT
     static readonly string ul1Str = ul1.ToBinaryString();
 
     [TestMethod]
+    public void MinBits()
+    {
+        UInt64 min = UInt64.MinValue;
+        UInt64 max = UInt64.MaxValue;
+        UInt64 middle = UInt32.MaxValue - 1;
+
+        Assert.AreEqual(1, min.MinBits());
+        Assert.AreEqual(64, max.MinBits());
+        Assert.AreEqual(32, middle.MinBits());
+    }
+
+    [TestMethod]
     public void RotateLeft()
     {
         var ul1Rot64 = ul1.RotateLeft(64);

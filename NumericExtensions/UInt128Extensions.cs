@@ -8,6 +8,25 @@ public static class UInt128Extensions
 {
     extension(UInt128 val)
     {
+        // Get the minimum number bits needed to represent the value.
+        //
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public int MinBits() // => val == 0 ? 1 : BitOperations.Log2(val) + 1;
+        {
+            if (val == 0) return 1;
+
+            int count = 0;
+
+            var n = val;
+            while (n != 0)
+            {
+                n >>= 1;
+                count++;
+            }
+
+            return count;
+        }
+
         // Rotate left extension for UInt128 type.
         //
         // Params:

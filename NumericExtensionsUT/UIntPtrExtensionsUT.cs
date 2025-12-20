@@ -11,6 +11,16 @@ public class UIntPtrExtensionsUT
     static readonly string uip1Str = ul1.ToBinaryString();
 
     [TestMethod]
+    public void MinBits()
+    {
+        UIntPtr min = UIntPtr.MinValue;
+        UIntPtr max = UIntPtr.MaxValue;
+
+        Assert.AreEqual(1, min.MinBits());
+        Assert.AreEqual(64, max.MinBits());
+    }
+
+    [TestMethod]
     public void RotateLeft()
     {
         var uip1Rot64 = ul1.RotateLeft(64);

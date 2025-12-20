@@ -1,5 +1,6 @@
 // Copyright and trademark notices at the end of this file.
 
+using System.Numerics;
 using System.Runtime.CompilerServices;
 
 namespace SharperHacks.CoreLibs.NumericExtensions;
@@ -8,6 +9,11 @@ public static class ByteExtensions
 {
     extension(byte val)
     {
+        // Get the minimum number bits needed to represent the value.
+        //
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public int MinBits() => val == 0 ? 1 : BitOperations.Log2(val) + 1;
+
         // Rotate left extension for byte type.
         //
         // Params:

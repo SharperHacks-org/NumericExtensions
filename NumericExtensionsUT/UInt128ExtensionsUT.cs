@@ -11,6 +11,18 @@ public class UInt128ExtensionsUT
     static readonly string ull1Str = ull1.ToBinaryString();
 
     [TestMethod]
+    public void MinBits()
+    {
+        UInt128 min = byte.MinValue;
+        UInt128 max = byte.MaxValue;
+        UInt128 middle = 127;
+
+        Assert.AreEqual(1, min.MinBits());
+        Assert.AreEqual(8, max.MinBits());
+        Assert.AreEqual(7, middle.MinBits());
+    }
+
+    [TestMethod]
     public void RotateLeft()
     {
         var ull1Rot128 = ull1.RotateLeft(128);

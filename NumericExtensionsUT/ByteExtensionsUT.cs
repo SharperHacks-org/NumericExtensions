@@ -8,6 +8,18 @@ namespace NumericExtensionsUT;
 public class ByteExtensionsUT
 {
     [TestMethod]
+    public void MinBits()
+    {
+        byte min = byte.MinValue;
+        byte max = byte.MaxValue;
+        byte middle = 127;
+
+        Assert.AreEqual(1, min.MinBits());
+        Assert.AreEqual(8, max.MinBits());
+        Assert.AreEqual(7, middle.MinBits());
+    }
+
+    [TestMethod]
     public void RotateLeft()
     {
         byte v1 = 0x01;

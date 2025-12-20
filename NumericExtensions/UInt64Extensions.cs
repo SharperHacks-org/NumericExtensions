@@ -9,6 +9,11 @@ public static class UInt64Extensions
 {
     extension(UInt64 val)
     {
+        // Get the minimum number bits needed to represent the value.
+        //
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public int MinBits() => val == 0 ? 1 : BitOperations.Log2(val) + 1;
+
         // Rotate left extension for UInt64 type.
         //
         // Params:
