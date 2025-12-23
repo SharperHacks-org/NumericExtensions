@@ -2,8 +2,11 @@
 
 using SharperHacks.CoreLibs.NumericExtensions;
 
+using System.Diagnostics.CodeAnalysis;
+
 namespace NumericExtensionsUT;
 
+[ExcludeFromCodeCoverage]
 [TestClass]
 public class UInt16ExtensionsUT
 {
@@ -17,6 +20,22 @@ public class UInt16ExtensionsUT
         Assert.AreEqual(1, min.MinBits());
         Assert.AreEqual(8, max.MinBits());
         Assert.AreEqual(7, middle.MinBits());
+    }
+
+    [TestMethod]
+    public void PopCount()
+    {
+        var min = UInt16.MinValue;
+        var max = UInt16.MaxValue;
+
+        Console.WriteLine($"Min: {min}");
+        Console.WriteLine($"Max: {max:x}");
+
+        var minBits = min.PopCount();
+        var maxBits = max.PopCount();
+
+        Assert.AreEqual(0, minBits);
+        Assert.AreEqual(sizeof(UInt16) * 8, maxBits);
     }
 
     [TestMethod]

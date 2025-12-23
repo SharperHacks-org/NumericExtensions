@@ -2,11 +2,32 @@
 
 using SharperHacks.CoreLibs.NumericExtensions;
 
+using System.Diagnostics.CodeAnalysis;
+
 namespace NumericExtensionsUT;
 
+[ExcludeFromCodeCoverage]
 [TestClass]
 public class IntPtrExtensionsUT
 {
+    [TestMethod]
+    public void PopCount()
+    {
+        var min = IntPtr.MinValue;
+        var max = IntPtr.MaxValue;
+
+        Console.WriteLine($"Min: {min} {min.ToBinaryString()}");
+        Console.WriteLine($"Max: {max:x}");
+
+        var zeroBits = IntPtr.Zero.PopCount();
+        var minBits = min.PopCount();
+        var maxBits = max.PopCount();
+
+        Assert.AreEqual(0, zeroBits);
+        Assert.AreEqual(1, minBits);
+        Assert.AreEqual(63, maxBits);
+    }
+
     [TestMethod]
     public void ToBinaryString()
     {
@@ -45,10 +66,10 @@ public class IntPtrExtensionsUT
     [TestMethod]
     public void ToHexString()
     {
-        UIntPtr v1 = 0x01;
-        UIntPtr v127 = 0x7F;
-        UIntPtr vMin = UIntPtr.MinValue;
-        UIntPtr vMax = UIntPtr.MaxValue;
+        IntPtr v1 = 0x01;
+        IntPtr v127 = 0x7F;
+        IntPtr vMin = IntPtr.MinValue;
+        IntPtr vMax = IntPtr.MaxValue;
 
         var v1HexStr = v1.ToHexString();
         var v1HexStrWide = v1.ToHexString(width: 8);
@@ -67,16 +88,17 @@ public class IntPtrExtensionsUT
             Assert.AreEqual("0x0000000000000001", v1HexStr);
             Assert.AreEqual("0x00000001", v1HexStrWide);
             Assert.AreEqual("0x7f", v127HexStr);
-            Assert.AreEqual("0x0000000000000000", vMinHexStr);
-            Assert.AreEqual("0xffffffffffffffff", vMaxHexStr);
+            Assert.AreEqual("0x8000000000000000", vMinHexStr);
+            Assert.AreEqual("0x7fffffffffffffff", vMaxHexStr);
         }
         else
         {
+            // ToDo: Test this.
             Assert.AreEqual("0x00000001", v1HexStr);
             Assert.AreEqual("0x00000001", v1HexStrWide);
             Assert.AreEqual("0x7f", v127HexStr);
-            Assert.AreEqual("0x0000000000000000", vMinHexStr);
-            Assert.AreEqual("0xffffffffffffffff", vMaxHexStr);
+            Assert.AreEqual("0x00000000", vMinHexStr);
+            Assert.AreEqual("0x7fffffff", vMaxHexStr);
         }
     }
 }

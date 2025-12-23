@@ -1,5 +1,6 @@
 // Copyright and trademark notices at the end of this file.
 
+using System.Numerics;
 using System.Runtime.CompilerServices;
 
 namespace SharperHacks.CoreLibs.NumericExtensions;
@@ -25,6 +26,17 @@ public static class UInt128Extensions
             }
 
             return count;
+        }
+
+        // Get the number of bits that are set to 1.
+        //
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public int PopCount()
+        {
+            var lsv = BitOperations.PopCount((UInt64)(val & UInt64.MaxValue));
+            var msv = BitOperations.PopCount((UInt64)((val >> 64) & UInt64.MaxValue));
+
+            return lsv + msv;
         }
 
         // Rotate left extension for UInt128 type.

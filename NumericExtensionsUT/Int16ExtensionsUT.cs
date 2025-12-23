@@ -2,11 +2,32 @@
 
 using SharperHacks.CoreLibs.NumericExtensions;
 
+using System.Diagnostics.CodeAnalysis;
+
 namespace NumericExtensionsUT;
 
+[ExcludeFromCodeCoverage]
 [TestClass]
 public class Int16ExtensionsUT
 {
+    [TestMethod]
+    public void PopCount()
+    {
+        var min = Int16.MinValue;
+        var max = Int16.MaxValue;
+
+        Console.WriteLine($"Min: {min} {min.ToBinaryString()}");
+        Console.WriteLine($"Max: {max:x} {max.ToBinaryString()}");
+
+        var zeroBits = ((Int16)0).PopCount();
+        var minBits = min.PopCount();
+        var maxBits = max.PopCount();
+
+        Assert.AreEqual(0, zeroBits);
+        Assert.AreEqual(1, minBits);
+        Assert.AreEqual(15, maxBits);
+    }
+
     [TestMethod]
     public void ToBinaryString()
     {

@@ -2,8 +2,11 @@
 
 using SharperHacks.CoreLibs.NumericExtensions;
 
+using System.Diagnostics.CodeAnalysis;
+
 namespace NumericExtensionsUT;
 
+[ExcludeFromCodeCoverage]
 [TestClass]
 public class UInt64ExtensionsUT
 {
@@ -22,6 +25,21 @@ public class UInt64ExtensionsUT
         Assert.AreEqual(32, middle.MinBits());
     }
 
+    [TestMethod]
+    public void PopCount()
+    {
+        var min = UInt64.MinValue;
+        var max = UInt64.MaxValue;
+
+        Console.WriteLine($"Min: {min}");
+        Console.WriteLine($"Max: {max:x}");
+
+        var minBits = min.PopCount();
+        var maxBits = max.PopCount();
+
+        Assert.AreEqual(0, minBits);
+        Assert.AreEqual(sizeof(UInt64) * 8, maxBits);
+    }
     [TestMethod]
     public void RotateLeft()
     {

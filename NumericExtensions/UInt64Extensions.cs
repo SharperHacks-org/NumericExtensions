@@ -14,6 +14,11 @@ public static class UInt64Extensions
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public int MinBits() => val == 0 ? 1 : BitOperations.Log2(val) + 1;
 
+        // Get the number of bits that are set to 1.
+        //
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public int PopCount() => BitOperations.PopCount(val);
+
         // Rotate left extension for UInt64 type.
         //
         // Params:

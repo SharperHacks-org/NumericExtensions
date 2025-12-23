@@ -1,5 +1,6 @@
 // Copyright and trademark notices at the end of this file.
 
+using System.Numerics;
 using System.Runtime.CompilerServices;
 
 namespace SharperHacks.CoreLibs.NumericExtensions;
@@ -11,6 +12,11 @@ public static class SByteExtensions
 
     extension(sbyte val)
     {
+        // Get the number of bits that are set to 1.
+        //
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public int PopCount() => BitOperations.PopCount((UInt16)(val & 0xFF));
+
         // Convert to binary string.
         //
         // Params:

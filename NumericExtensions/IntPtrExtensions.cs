@@ -1,15 +1,19 @@
 // Copyright and trademark notices at the end of this file.
 
+using System.Numerics;
 using System.Runtime.CompilerServices;
 
 namespace SharperHacks.CoreLibs.NumericExtensions;
 
 public static class IntPtrExtensions
 {
-    private static int _pad = IntPtr.Size == 4 ? 32 : 64;
-
     extension(IntPtr val)
     {
+        // Get the number of bits that are set to 1.
+        //
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public int PopCount() => BitOperations.PopCount((UIntPtr)val);
+
         // Convert to binary string.
         //
         // Params:
