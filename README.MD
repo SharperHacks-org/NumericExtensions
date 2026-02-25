@@ -1,5 +1,7 @@
 ![SharperHacks logo](SHLLC-Logo.jpg)
-# Extension Library for .NET numeric types.
+# PROJECT MOVED TO [codeberg.org](https://codeberg.org/SharperHacks-org/NumericExtensions).
+# REPO WILL BE DELETED SOON.
+## Extension Library for .NET numeric types.
 ## SharpterHacks.CoreLibs.NumericExtensions.
 
 A collection of extensions for byte, UInt16, etc.
